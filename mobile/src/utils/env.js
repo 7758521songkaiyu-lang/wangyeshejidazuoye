@@ -25,7 +25,14 @@ BASE = MP_ORIGIN;
 // 运行时覆盖：换后端地址不必重新构建
 try {
   const saved = uni.getStorageSync('apiOrigin');
-  if (saved && /^https?:\/\//.test(saved)) BASE = saved.replace(/\/+$/, '');
+  if (saved && /^https?:\/\//.test(saved)) {
+    // 本机 / 局域网后端是裸 http，写成 https 会直接 TLS 握手失败
+    // （控制台报「TLS 版本错误: HTTPS 证书错误」），这里自动纠正回 http
+    const isLocal = /^https:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(
+      saved
+    );
+    BASE = (isLocal ? saved.replace(/^https:/i, 'http:') : saved).replace(/\/+$/, '');
+  }
 } catch (e) {
   /* 存储不可用时用默认值 */
 }

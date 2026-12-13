@@ -52,7 +52,8 @@
       <text v-if="loading">加载中…</text>
       <text v-else-if="error">加载失败，请点击上方「重试」</text>
       <text v-else-if="finished && list.length">— 已经到底了 —</text>
-      <text v-else-if="!list.length">没有找到相关文章</text>
+      <!-- 只有确认请求成功过才敢说「没有文章」，否则会把网络问题误报成空列表 -->
+      <text v-else-if="loaded && !list.length">没有找到相关文章</text>
     </view>
   </view>
 </template>
@@ -73,6 +74,7 @@ const pageSize = 10;
 const total = ref(0);
 const loading = ref(false);
 const finished = ref(false);
+const loaded = ref(false);
 const error = ref('');
 const searchFocus = ref(false);
 
@@ -81,16 +83,18 @@ async function load({ append = false } = {}) {
   loading.value = true;
   if (!append) error.value = '';
   try {
-    const data = await fetchArticles({
-      keyword: keyword.value || undefined,
-      categoryId: categoryId.value || undefined,
-      pageNo: pageNo.value,
-      pageSize,
-    });
+    // 只传有值的参数：小程序端 undefined 会被拼成字符串 "undefined"，
+    // 后端会当成真的搜索词，结果必然是 0 条（Bug 10）
+    const params = { page: pageNo.value, pageSize };
+    if (keyword.value) params.keyword = keyword.value;
+    if (categoryId.value) params.categoryId = categoryId.value;
+
+    const data = await fetchArticles(params);
 
     const rows = data?.list || [];
     total.value = data?.total || 0;
     list.value = append ? [...list.value, ...rows] : rows;
+    loaded.value = true;
     // 已经取满总数就标记结束，避免无意义请求
     finished.value = list.value.length >= total.value;
 
