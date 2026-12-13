@@ -49,11 +49,19 @@ npm run dev
 ```bash
 cd mobile
 npm install
-npm run dev:h5      # H5 预览，http://localhost:8080
-npm run dev:mp-weixin   # 生成小程序代码，用微信开发者工具导入 dist/dev/mp-weixin
+npm run dev:h5        # H5 预览，http://localhost:8080
+npm run build:mp-weixin   # 生成小程序代码到 dist/build/mp-weixin，用微信开发者工具导入
 ```
 
 **移动端建议用浏览器移动模拟器（390×844）查看**，H5 端已做 rpx 等比适配。
+
+### 4. 小程序端必做的两件事
+
+1. 微信开发者工具「导入项目」→ 目录选 `mobile/dist/build/mp-weixin`（**不是** `dist/dev`），AppID 选「测试号」
+2. 「详情 → 本地设置」勾选 **「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」**
+
+第 2 步不做，所有接口请求会失败，页面显示「网络连接失败」。换后端地址不必重新构建，在控制台执行
+`uni.setStorageSync('apiOrigin', 'http://192.168.x.x:3000')` 即可。
 
 ---
 
@@ -164,7 +172,8 @@ npm run smoke
 ## 七、已知限制
 
 1. 后端默认 SQLite，生产演示时切 MySQL 只需改一个环境变量；两套 DDL 已同步维护。
-2. 「AI 语音播报」已内置 2 段真实合成音频（AUD-01 / AUD-02，各约 74 秒）；其余文章未配置 `audio_url` 时，H5 端回退到浏览器 `speechSynthesis` 实时合成，小程序端不显示播放器。
+2. 「AI 语音播报」12 篇文章全部配有真实合成音频：服务端 `uploads/audio/audio-XX.mp3` 是完整正文版（H5 播放，约 55–75 秒），小程序包内是「标题 + 摘要」轻量版（约 25 秒，24 kbps，共 530 KB），受主包 2 MB 限制。
 3. 未接入真实短信 / 第三方登录，账号为演示账号。
 4. 图片已做尺寸压缩与 PNG 调色板量化（10.0 MB → 1.9 MB，-81%）并接入 `v-lazy` 懒加载；尚未转 webp、未上 CDN，正式上线应补。
+5. 小程序端素材**随包下发**（`mobile/src/static/uploads/`，1.3 MB），因为新版基础库禁止 `<image>` 加载 http 资源；H5 端仍从 `server/uploads/` 读取。生产环境应改为 HTTPS CDN + 服务器域名白名单。
 5. 小程序端素材**随包下发**（`mobile/src/static/uploads/`，1.3 MB），因为新版基础库禁止 `<image>` 加载 http 资源；H5 端仍从 `server/uploads/` 读取。生产环境应改为 HTTPS CDN + 服务器域名白名单。

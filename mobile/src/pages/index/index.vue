@@ -2,9 +2,17 @@
   <view class="page">
     <!-- 顶部搜索 -->
     <view class="topbar">
-      <view class="search" hover-class="search-hover" @tap="goList()">
+      <view class="search" hover-class="search-hover" @tap="goSearch">
         <text class="search-icon">🔍</text>
         <text class="search-ph">搜索：膳食 / 睡眠 / 运动</text>
+      </view>
+    </view>
+
+    <!-- 请求失败：给出原因和重试入口 -->
+    <view v-if="error" class="error-box">
+      <text class="error-text">{{ error }}</text>
+      <view class="error-btn" hover-class="more-hover" @tap="load">
+        <text>重新加载</text>
       </view>
     </view>
 
@@ -21,7 +29,7 @@
       indicator-active-color="#ffffff"
     >
       <swiper-item v-for="b in banners" :key="b.id">
-        <view class="banner-item">
+        <view class="banner-item" hover-class="banner-hover" @tap="goList()">
           <image class="banner-img" :src="assetUrl(b.image_url)" mode="aspectFill" />
           <view class="banner-shade" />
           <view class="banner-text">
@@ -82,14 +90,19 @@ const banners = ref([]);
 const categories = ref([]);
 const articles = ref([]);
 const loading = ref(false);
+const error = ref('');
 
 async function load() {
+  if (loading.value) return;
   loading.value = true;
+  error.value = '';
   try {
     const data = await fetchHome();
-    banners.value = data.banners || [];
-    categories.value = data.categories || [];
-    articles.value = data.articles || [];
+    banners.value = data?.banners || [];
+    categories.value = data?.categories || [];
+    articles.value = data?.articles || [];
+  } catch (e) {
+    error.value = e?.message || '首页数据加载失败，请检查网络';
   } finally {
     loading.value = false;
     uni.stopPullDownRefresh();
@@ -97,12 +110,16 @@ async function load() {
 }
 
 function goList(categoryId) {
-  // 列表页是 tabBar 页面，只能用 switchTab；switchTab 不支持 query，参数走本地存储
-  if (categoryId) {
-    uni.setStorageSync('listCategoryId', categoryId);
-  } else {
-    uni.removeStorageSync('listCategoryId');
-  }
+  // 列表页是 tabBar 页面，只能用 switchTab；switchTab 不支持 query，参数走本地存储。
+  // 传 0 表示「全部」，用于重置列表页已有的筛选条件。
+  uni.setStorageSync('listCategoryId', categoryId ? categoryId : 0);
+  uni.switchTab({ url: '/pages/list/list' });
+}
+
+// 点搜索框：进列表页、重置筛选并自动聚焦输入框
+function goSearch() {
+  uni.setStorageSync('listCategoryId', 0);
+  uni.setStorageSync('focusSearch', 1);
   uni.switchTab({ url: '/pages/list/list' });
 }
 
@@ -115,6 +132,41 @@ onPullDownRefresh(load);
 </script>
 
 <style scoped>
+.error-box {
+  margin: 16rpx 24rpx 0;
+  padding: 20rpx 24rpx;
+  background: #fff8f0;
+  border: 1rpx solid #f2d6b3;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.error-text {
+  flex: 1;
+  font-size: 23rpx;
+  color: #b45309;
+  line-height: 1.6;
+  padding-right: 16rpx;
+}
+
+.error-btn {
+  flex: 0 0 auto;
+  padding: 10rpx 26rpx;
+  background: #0f766e;
+  border-radius: 30rpx;
+}
+
+.error-btn text {
+  color: #ffffff;
+  font-size: 23rpx;
+}
+
+.banner-hover {
+  opacity: 0.92;
+}
+
 .topbar {
   padding: 20rpx 24rpx 8rpx;
   background: linear-gradient(180deg, #0f766e 0%, #12807a 60%, rgba(18, 128, 122, 0) 100%);

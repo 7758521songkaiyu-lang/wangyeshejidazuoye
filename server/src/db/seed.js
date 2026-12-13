@@ -53,6 +53,7 @@ const ARTICLES = [
     source: '中国营养学会',
     ai: 0,
     cover: `${IMG}/cover-nutrition.png`,
+    audio: `${AUD}/audio-02.mp3`,
     status: 'published',
     content: P(`
 蛋白质的摄入量之外，还有一个常被忽略的变量：时间分布。
@@ -75,6 +76,7 @@ const ARTICLES = [
     source: '世界卫生组织身体活动指南',
     ai: 1,
     cover: `${IMG}/cover-sport.png`,
+    audio: `${AUD}/audio-03.mp3`,
     status: 'published',
     content: P(`
 久坐的危害不在于"没运动"，而在于连续静止的时间太长。血糖、血脂和腰椎间盘的压力都在长时间不动中累积。
@@ -97,6 +99,7 @@ const ARTICLES = [
     source: '运动医学综述',
     ai: 1,
     cover: `${IMG}/cover-sport.png`,
+    audio: `${AUD}/audio-04.mp3`,
     status: 'published',
     content: P(`
 "跑步伤膝盖"流传很广，但流行病学数据并不支持这个结论。多项队列研究发现，休闲跑者的膝髋关节炎发生率低于久坐人群；只有竞技水平的高跑量选手风险上升。
@@ -119,6 +122,7 @@ const ARTICLES = [
     source: '心理健康科普',
     ai: 1,
     cover: `${IMG}/cover-mind.png`,
+    audio: `${AUD}/audio-05.mp3`,
     status: 'published',
     content: P(`
 焦虑常被误解为性格软弱，其实它首先是一套生理反应。
@@ -139,6 +143,7 @@ const ARTICLES = [
     source: '心理健康科普',
     ai: 0,
     cover: `${IMG}/cover-mind.png`,
+    audio: `${AUD}/audio-06.mp3`,
     status: 'published',
     content: P(`
 压力管理的难点不在道理，而在压力来临时你根本想不起那些道理。所以方法要足够简单，简单到情绪最差的时候也能做。
@@ -161,6 +166,7 @@ const ARTICLES = [
     source: '临床影像学共识',
     ai: 1,
     cover: `${IMG}/cover-prevent.png`,
+    audio: `${AUD}/audio-07.mp3`,
     status: 'published',
     content: P(`
 高分辨率超声和低剂量 CT 普及后，结节的检出率显著上升。这更多说明"看得更清楚了"，而不是"病更多了"。
@@ -181,6 +187,7 @@ const ARTICLES = [
     source: '疾病预防控制中心',
     ai: 0,
     cover: `${IMG}/cover-prevent.png`,
+    audio: `${AUD}/audio-08.mp3`,
     status: 'published',
     content: P(`
 流感不是"重感冒"。它起病急、高热、全身酸痛明显，对老年人、孕妇、儿童和慢性病患者的威胁远高于普通感冒。
@@ -203,7 +210,7 @@ const ARTICLES = [
     source: '睡眠医学指南',
     ai: 1,
     cover: `${IMG}/cover-sleep.png`,
-    audio: `${AUD}/audio-02.mp3`,
+    audio: `${AUD}/audio-09.mp3`,
     status: 'published',
     content: P(`
 失眠的治疗顺序常被搞反。临床上首选的是失眠认知行为疗法（CBT-I），药物通常用于短期过渡。
@@ -226,6 +233,7 @@ CBT-I 的核心是几条反直觉的规则。第一，限制卧床时间：只�
     source: '睡眠医学指南',
     ai: 0,
     cover: `${IMG}/cover-sleep.png`,
+    audio: `${AUD}/audio-10.mp3`,
     status: 'published',
     content: P(`
 午睡的效果和时长强相关，不是越久越好。
@@ -250,6 +258,7 @@ CBT-I 的核心是几条反直觉的规则。第一，限制卧床时间：只�
     source: '中医养生科普',
     ai: 1,
     cover: `${IMG}/cover-tcm.png`,
+    audio: `${AUD}/audio-11.mp3`,
     status: 'published',
     content: P(`
 代茶饮因为方便，成了很多人日常养生的入口。但"药食同源"不等于"人人适合"。
@@ -272,6 +281,7 @@ CBT-I 的核心是几条反直觉的规则。第一，限制卧床时间：只�
     source: '中医养生科普',
     ai: 1,
     cover: `${IMG}/cover-tcm.png`,
+    audio: `${AUD}/audio-12.mp3`,
     status: 'draft',
     content: P(`
 艾灸在家庭中使用很普遍，但操作误区也不少。

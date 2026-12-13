@@ -35,11 +35,15 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
       },
       {
         "pagePath": "pages/list/list",
-        "text": "文章"
+        "text": "文章",
+        "iconPath": "static/tabbar/doc.png",
+        "selectedIconPath": "static/tabbar/doc-active.png"
       }
     ]
   },

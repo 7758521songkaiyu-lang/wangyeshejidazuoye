@@ -8,6 +8,7 @@
           v-model="keyword"
           class="search-input"
           type="text"
+          :focus="searchFocus"
           confirm-type="search"
           placeholder="搜索标题或摘要"
           placeholder-class="ph"
@@ -38,12 +39,18 @@
       </view>
     </scroll-view>
 
+    <view v-if="error" class="error-box">
+      <text class="error-text">{{ error }}</text>
+      <text class="error-btn" @tap="reload">重试</text>
+    </view>
+
     <view class="list">
       <NewsCard v-for="item in list" :key="item.id" :item="item" />
     </view>
 
     <view class="status-bar">
       <text v-if="loading">加载中…</text>
+      <text v-else-if="error">加载失败，请点击上方「重试」</text>
       <text v-else-if="finished && list.length">— 已经到底了 —</text>
       <text v-else-if="!list.length">没有找到相关文章</text>
     </view>
@@ -66,10 +73,13 @@ const pageSize = 10;
 const total = ref(0);
 const loading = ref(false);
 const finished = ref(false);
+const error = ref('');
+const searchFocus = ref(false);
 
 async function load({ append = false } = {}) {
   if (loading.value) return;
   loading.value = true;
+  if (!append) error.value = '';
   try {
     const data = await fetchArticles({
       keyword: keyword.value || undefined,
@@ -78,12 +88,17 @@ async function load({ append = false } = {}) {
       pageSize,
     });
 
-    total.value = data.total;
-    list.value = append ? [...list.value, ...data.list] : data.list;
+    const rows = data?.list || [];
+    total.value = data?.total || 0;
+    list.value = append ? [...list.value, ...rows] : rows;
     // 已经取满总数就标记结束，避免无意义请求
-    finished.value = list.value.length >= data.total;
+    finished.value = list.value.length >= total.value;
 
     uni.setNavigationBarTitle({ title: keyword.value ? `搜索：${keyword.value}` : '全部文章' });
+  } catch (e) {
+    error.value = e?.message || '加载失败，请重试';
+    // 上拉加载失败要把页码退回去，否则会跳过一页数据
+    if (append && pageNo.value > 1) pageNo.value -= 1;
   } finally {
     loading.value = false;
     uni.stopPullDownRefresh();
@@ -107,21 +122,39 @@ function onClear() {
 }
 
 onLoad(async (query) => {
-  // 支持从首页分类宫格带参数进入
+  // 支持从首页分类宫格带参数进入（H5 直接打开带参链接的场景）
   if (query?.categoryId) categoryId.value = Number(query.categoryId);
-  const data = await get('/categories', { withCount: 1 });
-  categories.value = data;
-  load();
+  // 分类筛选条是次要内容，拉不到也不能挡住文章列表
+  try {
+    const data = await get('/categories', { withCount: 1 }, { silent: true });
+    categories.value = Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.error('[categories fail]', e?.message);
+    categories.value = [];
+  }
 });
 
-// tabBar 页面无法通过 url 带参，首页点分类时把 id 存进本地存储，这里取一次并清掉
+// tabBar 页面无法通过 url 带参，首页点分类 / 搜索时把标记存进本地存储，这里取一次并清掉。
+// 列表的首次加载统一放在 onShow，避免 onLoad 与 onShow 同时发请求时筛选条件被覆盖。
 onShow(() => {
+  if (uni.getStorageSync('focusSearch')) {
+    uni.removeStorageSync('focusSearch');
+    searchFocus.value = true;
+  }
+
   const pending = uni.getStorageSync('listCategoryId');
-  if (pending && Number(pending) !== categoryId.value) {
+  // 首次进入 getStorageSync 返回空字符串；有值（含 0）说明是从首页带筛选意图进来的
+  if (pending !== '' && pending !== null && pending !== undefined) {
     uni.removeStorageSync('listCategoryId');
-    categoryId.value = Number(pending);
+    const id = Number(pending);
+    categoryId.value = id > 0 ? id : null;
     keyword.value = '';
     reload();
+    return;
+  }
+
+  if (!list.value.length && !loading.value && !error.value) {
+    load();
   }
 });
 
@@ -208,6 +241,30 @@ onPullDownRefresh(reload);
 
 .list {
   padding: 22rpx 24rpx 0;
+}
+
+.error-box {
+  margin: 20rpx 24rpx 0;
+  padding: 18rpx 24rpx;
+  background: #fff8f0;
+  border: 1rpx solid #f2d6b3;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.error-text {
+  flex: 1;
+  font-size: 23rpx;
+  color: #b45309;
+  padding-right: 16rpx;
+}
+
+.error-btn {
+  font-size: 23rpx;
+  color: #0f766e;
+  font-weight: 600;
 }
 
 .status-bar {

@@ -4,9 +4,9 @@
       <view class="title-row">
         <text class="title">{{ item.title }}</text>
       </view>
-      <text class="summary">{{ item.summary }}</text>
+      <text class="summary" v-if="item.summary">{{ item.summary }}</text>
       <view class="meta">
-        <text class="cat">{{ item.category_name }}</text>
+        <text class="cat" v-if="item.category_name">{{ item.category_name }}</text>
         <text class="dot">·</text>
         <text class="date">{{ shortDate(item.created_at) }}</text>
         <text class="dot">·</text>
