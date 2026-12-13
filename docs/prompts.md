@@ -125,3 +125,17 @@ uni-app 文章列表页：关键词搜索 + 分类横向筛选 + 触底加载更
 - **现象**：跑 `smoke.js` 到限流环节时 `ECONNRESET`。
 - **原因**：启动命令写成 `node src/index.js | head -30`，`head` 读满 30 行就关闭管道，进程收到 EPIPE 退出。**不是服务的问题，是启动方式的问题。**
 - **修复**：改为重定向到日志文件 `> logs/server.log 2>&1`。
+
+### Bug 4：首页点分类进不去列表页（真机/小程序实测发现）
+
+- **现象**：微信开发者工具控制台报 `navigateTo:fail can not navigateTo a tabbar page`，点分类宫格没有任何反应；H5 端因为页面栈行为宽松，看起来「像是能用」。
+- **原因**：`pages.json` 把 `pages/list/list` 注册进了 `tabBar`，而 tabBar 页面**只能用 `switchTab` 跳转**，`navigateTo` 必然失败。原代码还试图用 `?categoryId=1` 传参，而 `switchTab` 本身不支持 query。
+- **修复**：首页改为 `uni.setStorageSync('listCategoryId', id)` + `uni.switchTab()`；列表页在 `onShow` 里取一次存储值、清掉、再 `reload()`；保留 `onLoad` 的 query 分支，兼容 H5 直接打开带参链接。
+- **教训**：**跨端差异不会在写代码时暴露，只在真机跑的时候暴露**。注册进 tabBar 的页面等于「一级页面」，一切按一级页面的规则来。
+
+### Bug 5：小程序端图片全部加载失败
+
+- **现象**：`<wx-image>: 图片链接 http://localhost:3000/uploads/images/banner-1.png 不再支持 HTTP 协议，请升级到 HTTPS`，九张图全部空白，但接口数据是正常的。
+- **原因**：新版小程序基础库禁止 `image` 组件加载 http 资源（数据接口在勾选「不校验合法域名」后仍可用，但 `image` 被单独限制），本地开发的 `http://localhost:3000` 直接撞上这条规则。
+- **修复**：小程序端把素材**随包下发**——构建前把图片压到 520/640 px、音频转 32 kbps 单声道放进 `src/static/uploads/`，`assetUrl()` 用条件编译 `#ifdef MP` 把 `/uploads/xxx` 映射为 `/static/uploads/xxx`。主包 168 KB 代码 + 1.3 MB 素材 = 1.4 MB，在 2 MB 限制内。H5 端该分支被编译剔除，仍走服务端地址。
+- **教训**：**小程序不是「能编译就完事」**。图片、音频、下载、WebSocket 各有各的域名与协议限制，必须在开发者工具里真跑一遍才能发现；生产环境的正解是把素材放 HTTPS CDN，随包下发只是课程演示下的工程折中。

@@ -14,9 +14,20 @@ BASE = 'http://localhost:3000';
 
 export const API_BASE = BASE;
 
-/** 把后端返回的 /uploads/xxx 拼成当前端可访问的完整地址 */
+/**
+ * 图片 / 音频地址解析。
+ * 小程序基础库已禁止 <image> 使用 http 链接，因此小程序端把 /uploads/xxx
+ * 映射到包内静态资源 /static/uploads/xxx（构建时随包下发），其余端仍走服务端地址。
+ */
 export function assetUrl(path) {
   if (!path) return '';
   if (/^https?:\/\//.test(path)) return path;
+
+  // #ifdef MP
+  if (path.indexOf('/uploads/') === 0) {
+    return '/static' + path;
+  }
+  // #endif
+
   return BASE + path;
 }

@@ -97,8 +97,13 @@ async function load() {
 }
 
 function goList(categoryId) {
-  const query = categoryId ? `?categoryId=${categoryId}` : '';
-  uni.navigateTo({ url: `/pages/list/list${query}` });
+  // 列表页是 tabBar 页面，只能用 switchTab；switchTab 不支持 query，参数走本地存储
+  if (categoryId) {
+    uni.setStorageSync('listCategoryId', categoryId);
+  } else {
+    uni.removeStorageSync('listCategoryId');
+  }
+  uni.switchTab({ url: '/pages/list/list' });
 }
 
 function onCategory(c) {

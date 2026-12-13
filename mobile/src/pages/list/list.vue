@@ -52,7 +52,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { onLoad, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app';
+import { onLoad, onShow, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app';
 import { fetchArticles } from '../../api/article';
 import { get } from '../../api/request';
 import NewsCard from '../../components/NewsCard.vue';
@@ -112,6 +112,17 @@ onLoad(async (query) => {
   const data = await get('/categories', { withCount: 1 });
   categories.value = data;
   load();
+});
+
+// tabBar 页面无法通过 url 带参，首页点分类时把 id 存进本地存储，这里取一次并清掉
+onShow(() => {
+  const pending = uni.getStorageSync('listCategoryId');
+  if (pending && Number(pending) !== categoryId.value) {
+    uni.removeStorageSync('listCategoryId');
+    categoryId.value = Number(pending);
+    keyword.value = '';
+    reload();
+  }
 });
 
 onReachBottom(() => {

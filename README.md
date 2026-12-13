@@ -167,3 +167,4 @@ npm run smoke
 2. 「AI 语音播报」已内置 2 段真实合成音频（AUD-01 / AUD-02，各约 74 秒）；其余文章未配置 `audio_url` 时，H5 端回退到浏览器 `speechSynthesis` 实时合成，小程序端不显示播放器。
 3. 未接入真实短信 / 第三方登录，账号为演示账号。
 4. 图片已做尺寸压缩与 PNG 调色板量化（10.0 MB → 1.9 MB，-81%）并接入 `v-lazy` 懒加载；尚未转 webp、未上 CDN，正式上线应补。
+5. 小程序端素材**随包下发**（`mobile/src/static/uploads/`，1.3 MB），因为新版基础库禁止 `<image>` 加载 http 资源；H5 端仍从 `server/uploads/` 读取。生产环境应改为 HTTPS CDN + 服务器域名白名单。
