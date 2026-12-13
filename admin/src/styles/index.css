@@ -1,0 +1,83 @@
+:root {
+  --hk-primary: #0f766e;
+  --hk-primary-light: #14b8a6;
+  --hk-bg: #f5f7f8;
+  --hk-text: #1f2933;
+  --hk-muted: #6b7a86;
+  --hk-border: #e4e9ec;
+  --el-color-primary: #0f766e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: var(--hk-bg);
+  color: var(--hk-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--hk-border);
+  padding: 20px 22px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.page-desc {
+  font-size: 13px;
+  color: var(--hk-muted);
+  margin: 6px 0 0;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.text-muted {
+  color: var(--hk-muted);
+}
+
+.mono {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 12px;
+}
+
+.el-table th.el-table__cell {
+  background: #fafbfc;
+  font-weight: 600;
+  color: #45525c;
+}

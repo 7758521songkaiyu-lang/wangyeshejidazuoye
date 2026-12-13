@@ -1,0 +1,86 @@
+# 医药健康科普平台 · 项目规范
+
+> 本文件供 AI 编码助手读取，用于统一生成代码的风格与约束。
+> 对应实验七「面向代码生成的提示词工程实践」。
+
+## 一、技术栈与版本
+
+- 后端：Node 22 + Express 4（ESM，`type: module`），数据库 SQLite / MySQL 双驱动
+- PC 端：Vue 3.5 + Vite 5 + Element Plus 2.8 + Pinia 2 + Vue Router 4
+- 移动端：uni-app（vue3 编译）+ Vite 5
+- 不允许擅自引入新的 UI 框架、状态管理库或工具库
+
+## 二、目录职责（不得跨层调用）
+
+```
+routes      只做路径映射与中间件挂载，禁止写业务逻辑
+controllers 解析请求、调用 service、组织响应，禁止直接写 SQL
+services    业务规则 + 数据访问，所有 SQL 写在这里
+middleware  鉴权、限流、错误处理
+utils       纯函数工具
+```
+
+新增接口必须按 `routes → controllers → services` 三层补齐，不允许在 controller 里直接 `db().get(...)`。
+
+## 三、安全红线（任何 AI 生成代码都必须满足）
+
+1. **禁止字符串拼接 SQL**，一律 `?` 占位符 + 参数数组。
+2. **禁止把 `req.query` / `req.body` 直接拼进 `ORDER BY`**，必须走白名单映射。
+3. **禁止把 `password_hash`、完整手机号、堆栈信息返回给客户端**。
+4. **禁止在响应里暴露 `sql`、文件绝对路径、`node_modules` 路径**。
+5. 写操作必须挂 `authRequired`；删除操作必须挂 `requireRole('super')`。
+6. 文件上传必须校验 MIME 白名单 + 大小上限，文件名必须随机生成，不使用用户原始文件名。
+7. 分页 `pageSize` 必须有上限（当前 50）。
+
+## 四、代码风格
+
+- 缩进 2 空格，单引号，语句结尾带分号
+- 变量命名 `camelCase`，数据库字段 `snake_case`，接口路径 kebab 或短横线小写
+- 函数优先小写动词开头：`list / detail / create / update / remove / setStatus`
+- 每个 service 函数只做一件事，超过 60 行考虑拆分
+- 注释写「为什么」，不写「是什么」；中文注释，避免无意义注释
+
+## 五、响应约定
+
+```js
+// 成功
+{ code: 0, message: 'ok', data: {...} }
+// 分页
+{ code: 0, message: 'ok', data: { list, total, pageNo, pageSize, totalPages } }
+// 失败（由 errorHandler 统一生成）
+{ code: 40100, message: '登录状态已失效，请重新登录', data: null }
+```
+
+业务代码里**不要**手写 `res.status(500).json(...)`，抛 `HttpError` 交给中间件。
+
+## 六、前端约定
+
+- 请求统一走 `src/api/request.js`，不在组件里直接 `axios` / `uni.request`
+- 表单校验规则写在组件内 `rules`，与后端 `utils/validate.js` 的能力保持一致（不依赖前端校验保证安全）
+- 组件命名大驼峰，文件名与组件名一致
+- 移动端尺寸一律用 `rpx`，不用 `px`（1px 边框除外）
+- 涉及 AIGC 素材的位置必须保留可见标识
+
+## 七、提交规范
+
+```
+feat: 新增文章发布/下线接口
+fix: 修复详情接口未返回正文
+docs: 补充素材合规说明
+style: 调整移动端轮播遮罩
+refactor: 抽取分页参数收敛逻辑
+test: 补充 XSS 手工验证记录
+```
+
+分支：`main`（可交付）← `develop`（集成）← `feature/xxx`（功能）
+
+## 八、AI 生成代码的验收清单
+
+生成后必须逐条自查，任一条不满足不得提交：
+
+- [ ] SQL 是否全部参数化
+- [ ] 是否处理了空值 / 非法类型（`undefined`、`null`、负数、超长字符串）
+- [ ] 错误分支是否给了用户可读提示，且未泄露内部信息
+- [ ] 是否有并发/重复请求问题（如 loading 竞态）
+- [ ] 是否影响已有调用方（同一个查询被多处复用时要核对）
+- [ ] 前后端字段名是否一致（`snake_case` vs `camelCase`）
