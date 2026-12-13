@@ -3,6 +3,7 @@ import { initDb, db } from './index.js';
 import { now } from '../utils/datetime.js';
 
 const IMG = '/uploads/images';
+const AUD = '/uploads/audio';
 
 const CATEGORIES = [
   { name: '营养膳食', icon: 'nutrition', sort: 1 },
@@ -29,6 +30,7 @@ const ARTICLES = [
     source: '中国居民膳食指南（2022）',
     ai: 1,
     cover: `${IMG}/cover-nutrition.png`,
+    audio: `${AUD}/audio-01.mp3`,
     status: 'published',
     content: P(`
 很多人觉得自己做饭清淡，盐肯定没超标。问题在于，盐不只来自盐罐。
@@ -201,6 +203,7 @@ const ARTICLES = [
     source: '睡眠医学指南',
     ai: 1,
     cover: `${IMG}/cover-sleep.png`,
+    audio: `${AUD}/audio-02.mp3`,
     status: 'published',
     content: P(`
 失眠的治疗顺序常被搞反。临床上首选的是失眠认知行为疗法（CBT-I），药物通常用于短期过渡。
@@ -339,7 +342,7 @@ export async function seed({ reset = false } = {}) {
         a.summary,
         a.content,
         a.cover,
-        null,
+        a.audio || null,
         null,
         catIds[a.category],
         a.source,

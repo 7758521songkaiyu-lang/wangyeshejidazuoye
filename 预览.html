@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>医药健康科普平台 · 项目总览</title>
+<style>
+  :root{
+    --ink:#16211c; --muted:#6b7a86; --line:#e4eae8;
+    --brand:#0f766e; --brand-2:#14b8a6; --bg:#f5f8f7;
+    --ok:#0f766e; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px 72px}
+
+  /* ---------- 头部 ---------- */
+  header{
+    background:radial-gradient(120% 140% at 8% 0%, #11443f 0%, #0b2a27 55%, #071a18 100%);
+    color:#eaf5f3; padding:56px 0 64px; position:relative; overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; right:-140px; bottom:-180px; width:460px; height:460px;
+    border-radius:50%; background:radial-gradient(circle at 32% 32%, rgba(20,184,166,.38), transparent 66%);
+  }
+  .head-inner{max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.5px;
+    color:#8fd6cd; border:1px solid rgba(143,214,205,.32); border-radius:99px; padding:5px 14px;
+  }
+  h1{font-size:38px; line-height:1.3; margin:20px 0 14px; letter-spacing:.5px}
+  .lede{color:#a8c4c1; font-size:15px; max-width:640px; margin:0}
+  .stack{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .chip{
+    font-size:12.5px; color:#cfeeea; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:5px 12px;
+  }
+
+  /* ---------- 交付概览 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:-34px 0 40px; position:relative; z-index:2}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:0 6px 24px rgba(15,118,110,.06)}
+  .kpi b{display:block; font-size:28px; line-height:1.3; color:var(--brand); font-variant-numeric:tabular-nums}
+  .kpi span{font-size:12.5px; color:var(--muted)}
+
+  h2{font-size:21px; margin:44px 0 6px; letter-spacing:.3px}
+  .sub{color:var(--muted); font-size:13.5px; margin:0 0 20px}
+
+  /* ---------- 端卡片 ---------- */
+  .ends{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .end{background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px}
+  .end h3{margin:0 0 6px; font-size:15px}
+  .end p{margin:0 0 12px; font-size:12.5px; color:var(--muted); line-height:1.7}
+  .end ul{margin:0; padding-left:18px; font-size:12.5px; color:#45525c}
+  .end li{margin-bottom:4px}
+  .path{font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--brand); background:#f0f7f5; border-radius:6px; padding:2px 8px; display:inline-block}
+
+  /* ---------- 截图 ---------- */
+  .shots{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  .shot{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .shot .bar{
+    display:flex; align-items:center; gap:6px; padding:9px 12px; border-bottom:1px solid #eef2f3; background:#fafcfc;
+  }
+  .dot{width:9px; height:9px; border-radius:50%; background:#dfe7e6}
+  .shot .label{margin-left:8px; font-size:12px; color:var(--muted)}
+  .shot img{display:block; width:100%; height:auto}
+  .shots.mobile{grid-template-columns:repeat(3,1fr)}
+  .shots.mobile .shot img{background:#eef2f3}
+
+  /* ---------- 结果表 ---------- */
+  table{width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13px}
+  th,td{padding:11px 14px; text-align:left; border-bottom:1px solid #eef2f3}
+  th{background:#fafcfc; font-weight:600; color:#45525c; font-size:12.5px}
+  tr:last-child td{border-bottom:none}
+  .pass{color:var(--ok); font-weight:600}
+  code{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#f2f6f5; border-radius:5px; padding:1px 6px}
+
+  /* ---------- 文档 ---------- */
+  .docs{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .doc{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+  .doc b{display:block; font-size:13.5px; margin-bottom:4px}
+  .doc span{font-size:12px; color:var(--muted)}
+
+  footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .ends,.shots,.shots.mobile,.docs{grid-template-columns:1fr}
+    h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <span class="badge">网页前端技术综合大作业 · 全栈交付</span>
+    <h1>医药健康科普平台</h1>
+    <p class="lede">
+      一个 Express 后端同时支撑 PC 内容管理后台与 uni-app 跨平台移动端。
+      素材由 AIGC 生成并按法规保留标识，安全策略以自动化脚本实测。
+    </p>
+    <div class="stack">
+      <span class="chip">Vue 3.5</span>
+      <span class="chip">Element Plus</span>
+      <span class="chip">Pinia + AES 持久化</span>
+      <span class="chip">uni-app（H5 / 微信小程序）</span>
+      <span class="chip">Express 4 分层</span>
+      <span class="chip">参数化 SQL</span>
+      <span class="chip">JWT + 角色鉴权</span>
+      <span class="chip">限流</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="kpis">
+    <div class="kpi"><b>3</b><span>可运行端：后端 / PC / 移动</span></div>
+    <div class="kpi"><b>7/7</b><span>安全自测通过</span></div>
+    <div class="kpi"><b>9</b><span>AIGC 图片素材（均带标识）</span></div>
+    <div class="kpi"><b>25</b><span>接口 + 4 张数据表</span></div>
+  </div>
+
+  <h2>三个端，一套接口</h2>
+  <p class="sub">PC 与移动端共用同一份字段约定与同一套项目规范，避免两端各写一套逻辑。</p>
+  <div class="ends">
+    <div class="end">
+      <h3>后端 · Express</h3>
+      <p class="path">final/server</p>
+      <ul>
+        <li>routes → controllers → services 三层</li>
+        <li>SQLite / MySQL 双驱动，SQL 全参数化</li>
+        <li>JWT 鉴权 + 角色控制 + 三档限流</li>
+        <li>统一错误中间件，不外泄堆栈</li>
+      </ul>
+    </div>
+    <div class="end">
+      <h3>PC 管理端 · Vue3</h3>
+      <p class="path">final/admin</p>
+      <ul>
+        <li>登录 / 概览 / 文章 / 分类 / 轮播</li>
+        <li>Pinia + AES 加密持久化</li>
+        <li>路由守卫与 redirect 回跳</li>
+        <li>表单校验 + 封面上传</li>
+      </ul>
+    </div>
+    <div class="end">
+      <h3>移动端 · uni-app</h3>
+      <p class="path">final/mobile</p>
+      <ul>
+        <li>首页 / 列表 / 详情三页</li>
+        <li>下拉刷新、触底加载、rpx 适配</li>
+        <li>AI 语音播报 + 合规声明区</li>
+        <li>条件编译区分 H5 与小程序环境</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>PC 管理端</h2>
+  <p class="sub">登录后进入数据概览，文章支持三种维度筛选与发布状态流转。</p>
+  <div class="shots">
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">登录 · 路由守卫拦截后跳转</span></div>
+      <img src="docs/screenshots/01-login.png" alt="登录页" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">数据概览 · 指标 + 分类分布 + 合规提示</span></div>
+      <img src="docs/screenshots/02-dashboard.png" alt="数据概览" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">文章管理 · 筛选 / 分页 / AI 标识</span></div>
+      <img src="docs/screenshots/03-articles.png" alt="文章列表" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">文章编辑 · 正文 / 封面 / 状态 / AI 开关</span></div>
+      <img src="docs/screenshots/04-article-edit.png" alt="文章编辑" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">轮播管理 · AIGC 横幅保留水印</span></div>
+      <img src="docs/screenshots/05-banners.png" alt="轮播管理" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">分类管理 · 有文章时禁止删除</span></div>
+      <img src="docs/screenshots/06-categories.png" alt="分类管理" />
+    </div>
+  </div>
+
+  <h2>移动端（390 × 844）</h2>
+  <p class="sub">同一套 uni-app 代码可编译为 H5 与微信小程序，图标与间距按 750 设计稿用 rpx 换算。</p>
+  <div class="shots mobile">
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">首页</span></div>
+      <img src="docs/screenshots/m1-home.png" alt="移动端首页" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">列表</span></div>
+      <img src="docs/screenshots/m2-list.png" alt="移动端列表" />
+    </div>
+    <div class="shot">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="label">详情</span></div>
+      <img src="docs/screenshots/m3-detail.png" alt="移动端详情" />
+    </div>
+  </div>
+
+  <h2>六项安全自测</h2>
+  <p class="sub">执行 <code>npm run smoke</code> 的真实输出，可直接截图作为审查证据。</p>
+  <table>
+    <thead><tr><th style="width:44px">#</th><th style="width:230px">检查项</th><th>实测结果</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>SQL 注入防护</td><td><span class="pass">PASS</span> · 关键词 <code>' OR '1'='1</code> 返回 0 条；<code>' OR 1=1 --</code> 登录 401</td></tr>
+      <tr><td>2</td><td>敏感字段脱敏</td><td><span class="pass">PASS</span> · 手机号下发为 <code>138****8000</code>，响应不含 password_hash</td></tr>
+      <tr><td>3</td><td>错误信息不外泄</td><td><span class="pass">PASS</span> · 404/500 仅返回安全文案，无堆栈与 SQL</td></tr>
+      <tr><td>4</td><td>分页参数收敛</td><td><span class="pass">PASS</span> · <code>pageSize=99999</code> 收敛为 50，<code>pageNo=-5</code> 归为 1</td></tr>
+      <tr><td>5</td><td>鉴权与越权拦截</td><td><span class="pass">PASS</span> · 无 Token 401；editor 删除文章 403</td></tr>
+      <tr><td>6</td><td>登录接口限流</td><td><span class="pass">PASS</span> · 连续错误登录触发 429</td></tr>
+      <tr><td>7</td><td>CRUD 全链路</td><td><span class="pass">PASS</span> · 新增→改→发布→删除已发布被拒 409→下线后删除成功</td></tr>
+    </tbody>
+  </table>
+
+  <h2>交付文档</h2>
+  <p class="sub">代码解决「能跑」，文档解决「能讲清楚」，两者缺一都会被扣分。</p>
+  <div class="docs">
+    <div class="doc"><b>README.md</b><span>五分钟启动、目录结构、功能清单、已知限制</span></div>
+    <div class="doc"><b>docs/接口文档.md</b><span>25 个接口、错误码、curl 速查</span></div>
+    <div class="doc"><b>docs/安全审查与测试.md</b><span>八项检查表、异常场景、遗留风险</span></div>
+    <div class="doc"><b>docs/prompts.md</b><span>提示词原文、人工修改点、三个真实 bug</span></div>
+    <div class="doc"><b>docs/素材清单.md</b><span>9 张 AIGC 素材、标识位置、开源许可</span></div>
+    <div class="doc"><b>docs/答辩讲稿.md</b><span>2 分钟口播、演示顺序、12 个高频追问</span></div>
+    <div class="doc"><b>docs/AI使用声明.md</b><span>学术诚信声明与责任归属</span></div>
+    <div class="doc"><b>.lingma/rules</b><span>项目规范：分层职责、安全红线、提交规范</span></div>
+    <div class="doc"><b>需求与设计说明书.docx</b><span>11 章 + 附录，含 34 道答辩问答</span></div>
+  </div>
+
+  <footer>
+    演示账号：<code>admin / 123456</code>（超级管理员，可删除） · <code>editor / 123456</code>（普通管理员，无删除权限）
+    <br />启动顺序：<code>server → admin → mobile</code>，后端必须先启动，否则两端无数据。
+  </footer>
+</div>
+
+</body>
+</html>

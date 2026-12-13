@@ -164,6 +164,6 @@ npm run smoke
 ## 七、已知限制
 
 1. 后端默认 SQLite，生产演示时切 MySQL 只需改一个环境变量；两套 DDL 已同步维护。
-2. 移动端 H5 端「AI 语音播报」在未配置 `audio_url` 时使用浏览器 `speechSynthesis` 实时合成；小程序端需先上传 mp3 到 `server/uploads/audio/` 再在后台填入地址。
+2. 「AI 语音播报」已内置 2 段真实合成音频（AUD-01 / AUD-02，各约 74 秒）；其余文章未配置 `audio_url` 时，H5 端回退到浏览器 `speechSynthesis` 实时合成，小程序端不显示播放器。
 3. 未接入真实短信 / 第三方登录，账号为演示账号。
-4. 图片体积未做 CDN 与 webp 转换，正式上线应补。
+4. 图片已做尺寸压缩与 PNG 调色板量化（10.0 MB → 1.9 MB，-81%）并接入 `v-lazy` 懒加载；尚未转 webp、未上 CDN，正式上线应补。
