@@ -49,7 +49,7 @@ npm run dev
 ```bash
 cd mobile
 npm install
-npm run dev:h5        # H5 预览，http://localhost:8080
+npm run dev:h5        # H5 预览，http://localhost:8081
 npm run build:mp-weixin   # 生成小程序代码到 dist/build/mp-weixin，用微信开发者工具导入
 ```
 
